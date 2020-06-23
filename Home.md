@@ -1,8 +1,15 @@
-Welcome to the `breakaway` wiki! It's purpose is to provide some answers to frequently asked questions. The [issues](https://github.com/adw96/breakaway/issues) page (including closed issues) may also help you.
+Welcome to the `breakaway` wiki! Its purpose is to provide some answers to Frequently Asked Questions. The [issues](https://github.com/adw96/breakaway/issues) page (including closed issues) may also help you.
 
-This page is a work in progress, but if you have another question or would like more details, send me an e-mail and I will do my best to answer it here.
+This page is a work in progress, but if you have another question or would like more details, please send me an e-mail and I will do my best to answer it here.
 
 If you've been redirected here from an e-mail, it's because I get more questions about `breakaway` than I can answer individually. I apologise I cannot respond to you personally, and I hope you find the answer to your questions here. Thank you for using my software.
+
+Amy Willis, Ph.D. \
+Assistant Professor \
+Department of Biostatistics \
+University of Washington, Seattle, USA
+
+*Last updated June 2020*
 
 # Frequently asked questions
 
@@ -33,23 +40,23 @@ The philosophy of the StatDivLab is that you (the ecologist) pick what "diversit
 `breakaway` refers to both the `R` package, and a method of estimating species richness. In addition to the method `breakaway`, the `breakaway` package also implements a number of other methods. These methods differ with respect to the models that they fit to the data, and/or how we estimate those model parameters. A quick overview of the different methods are as follows (if you see an error, please contact me to let me know ASAP, preferably providing a Markdown-formatted correction):
 
 - `breakaway` fits a sequence of models, beginning of the most complex class of models (Kemp, estimated via iteratively reweighted nonlinear least squares), and sequentially simplifying the models (Kemp, then Negative Binomial, then Poisson) if the models can't be fit. For more details on Kemp models and `breakaway` method, check out [the paper](https://onlinelibrary.wiley.com/doi/abs/10.1111/biom.12332).
-    - Citation: Willis, A. & Bunge, J. (2015). [Estimating diversity via frequency ratios.](https://onlinelibrary.wiley.com/doi/abs/10.1111/biom.12332). *Biometrics*, 71 (4), 1042-1049.
+    - Citation: Willis, A. & Bunge, J. (2015). [Estimating diversity via frequency ratios](https://onlinelibrary.wiley.com/doi/abs/10.1111/biom.12332). *Biometrics*, 71 (4), 1042-1049.
 
 - `chao_bunge` fits a Negative Binomial model with a moment-based estimator.
-    - Citation: Chao, A. & Bunge, J. (2002). Estimating the number of species in a stochastic abundance model." *Biometrics* 58 (3), 531-539.
+    - Citation: Chao, A. & Bunge, J. (2002). [Estimating the number of species in a stochastic abundance model](https://pubmed.ncbi.nlm.nih.gov/12229987/). *Biometrics* 58 (3), 531-539.
 
 - `wlrm_transformed` fits a Negative binomial model using weighted least squares and a linear link.
-    - Citation: Rocchetti, I., Bunge, J., & Bohning, D. (2011) [Population size estimation based upon ratios of recapture probabilities.] *The Annals of Applied Statistics*, 5 (2), 1512-1533.
+    - Citation: Rocchetti, I., Bunge, J., & Bohning, D. (2011) [Population size estimation based upon ratios of recapture probabilities.](https://projecteuclid.org/euclid.aoas/1310562731) *The Annals of Applied Statistics*, 5 (2), 1512-1533.
 
 
 - `wlrm_transformed` fits a Negative binomial model using weighted least squares and a log link.
-    - Citation: Rocchetti, I., Bunge, J., & Bohning, D. (2011) [Population size estimation based upon ratios of recapture probabilities.] *The Annals of Applied Statistics*, 5 (2), 1512-1533.
+    - Citation: Rocchetti, I., Bunge, J., & Bohning, D. (2011) [Population size estimation based upon ratios of recapture probabilities.](https://projecteuclid.org/euclid.aoas/1310562731) *The Annals of Applied Statistics*, 5 (2), 1512-1533.
 
 - `chao1` fits a Poisson model. An assumption of this model is that **all species are equally abundant** in your population. This assumption basically never holds and so I strongly recommend against this method. This method can also be interpreted as a lower bound on species richness under any mixed-Poisson model, but comparing lower bounds is rarely useful (and I also don't believe in the mixed-Poisson model, which is why I wrote `breakaway` in the first place!) and prone to misinterpretation, so I just recommend against this method. `breakaway` estimates the same quantity, but better. One fact that highlights how `breakaway` is more sophisticated than `Chao1` is that the Chao1 estimator just uses two frequency counts, while `breakaway` uses as many as possible!
-    - Citation: Chao, A. (1984). Nonparametric estimation of the number of classes in a population. *Scandinavian Journal of statistics*, 265-270.
+    - Citation: Chao, A. (1984). [Nonparametric estimation of the number of classes in a population](https://www.jstor.org/stable/4615964). *Scandinavian Journal of statistics*, 265-270.
 
 - `objective_bayes_*()`: This set of methods fit Negative Binomial and other mixed-Poisson models using an objective Bayesian approach (where the method chooses the prior to have minimal information content).
-    - Citation: Barger, K. & Bunge, J. (2010). Objective Bayesian estimation for the number of species. *Bayesian Analysis.*
+    - Citation: Barger, K. & Bunge, J. (2010). [Objective Bayesian estimation for the number of species](https://projecteuclid.org/euclid.ba/1340110854). *Bayesian Analysis.*
 
 Again, if there is anything missing here please let me know!
 
@@ -98,7 +105,7 @@ Note that "ignoring requested cutoff; it's too low" warnings are not bad, and th
 By default `breakaway` will try to fit a Kemp model, and only if no Kemp models will fit will it go to a different model. You can specify a less well fitting model by just running, e.g., chao_bunge(ps) instead of `breakaway`(ps) where ps is a phyloseq object or similar, but `breakaway` does everything it can to make a Kemp model fit and there's no way to fix this as a user, unfortunately.
 
 
-If a frequency count ratio approach is not possible, `breakaway` attempts to fit the Chao-Bunge estimator described here: https://www.ncbi.nlm.nih.gov/pubmed/12229987
+If a frequency count ratio approach is not possible, `breakaway` attempts to fit the Chao-Bunge estimator described [here](https://www.ncbi.nlm.nih.gov/pubmed/12229987).
 
 The Chao-Bunge estimator is based on a negative binomial model, and it's a moment-based estimator.
 
