@@ -2,7 +2,7 @@ Welcome to the `breakaway` wiki! Its purpose is to provide some answers to Frequ
 
 This page is a work in progress, but if you have another question or would like more details, please send me an e-mail and I will do my best to answer it here.
 
-If you've been redirected here from an e-mail, it's because I get more questions about `breakaway` than I can answer individually. I apologise I cannot respond to you personally, and I hope you find the answer to your questions here. Thank you for using my software.
+If you've been redirected here from an e-mail, it's because I get more questions about `breakaway` than I can answer individually. I apologise I cannot respond to you personally, and I hope you find the answer to your questions here. Thank you for using our software.
 
 Amy Willis, Ph.D. \
 Assistant Professor \
